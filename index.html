@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAFRA Electronic Music — Curated events rooted in Aveiro, Portugal. Where every detail is part of the harvest.">
+    <meta property="og:title" content="SAFRA — Electronic Music">
+    <meta property="og:description" content="Where every detail is part of the harvest.">
+    <title>SAFRA — Electronic Music</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:      #f0ead6;
+            --fg:      #3d4a2a;
+            --fg-soft: rgba(61,74,42,0.55);
+            --border:  rgba(61,74,42,0.12);
+            --pad-x:   clamp(1.5rem, 7vw, 8rem);
+            --max-w:   1200px;
+            --nav-h:   72px;
+        }
+
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', system-ui, sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: -200px;
+            width: calc(100% + 400px);
+            height: calc(100% + 400px);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--pad-x);
+            z-index: 100;
+            transition: background 0.4s ease, border-bottom 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(240,234,214,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav__logo { height: 42px; width: 42px; object-fit: contain; }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.5rem, 3vw, 3rem);
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            transition: opacity 0.25s;
+        }
+
+        .nav__links a:hover { opacity: 1; }
+
+        .nav__cta {
+            border: 1.5px solid var(--fg);
+            padding: 0.55rem 1.4rem;
+            border-radius: 100px;
+            opacity: 1 !important;
+            transition: background 0.3s ease, color 0.3s ease !important;
+        }
+
+        .nav__cta:hover {
+            background: var(--fg) !important;
+            color: var(--bg) !important;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100svh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero__video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(61,74,42,0.15) 0%,
+                rgba(61,74,42,0.55) 60%,
+                rgba(61,74,42,0.88) 100%
+            );
+        }
+
+        .hero__placeholder {
+            position: absolute;
+            inset: 0;
+            background: var(--fg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero__placeholder img {
+            width: min(260px, 55vw);
+            opacity: 0.15;
+            animation: rotateSlow 80s linear infinite;
+        }
+
+        @keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            padding: 0 var(--pad-x) clamp(3rem, 7vw, 6rem);
+            color: #f0ead6;
+            width: 100%;
+        }
+
+        .hero__eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .hero__title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            line-height: 0.93;
+            letter-spacing: -0.02em;
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .hero__sub {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            opacity: 0.6;
+        }
+
+        .hero__scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: var(--pad-x);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.35;
+            z-index: 2;
+        }
+
+        .hero__scroll span {
+            font-size: 0.58rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #f0ead6;
+            writing-mode: vertical-rl;
+        }
+
+        .hero__scroll__line {
+            width: 1px; height: 48px;
+            background: #f0ead6;
+            transform-origin: top;
+            animation: linePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes linePulse {
+            0%,100% { transform: scaleY(0.1); opacity: 0; }
+            50%      { transform: scaleY(1);   opacity: 1; }
+        }
+
+        /* SECTIONS */
+        .section { padding: clamp(5rem, 10vw, 10rem) var(--pad-x); }
+        .ruled { border-top: 1px solid var(--border); }
+
+        .section__label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--fg-soft);
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .display {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(2.4rem, 5.5vw, 5rem);
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            margin-bottom: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .body-copy {
+            font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+            line-height: 1.85;
+            max-width: 58ch;
+            color: var(--fg-soft);
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(3rem, 6vw, 8rem);
+            align-items: center;
+        }
+
+        .about__visual { display: flex; justify-content: center; }
+
+        .about__logo {
+            width: min(320px, 80%);
+            animation: rotateSlow 90s linear infinite;
+            opacity: 0.9;
+        }
+
+        /* CAUSE */
+        .cause {
+            background: var(--fg);
+            color: var(--bg);
+            padding: clamp(5rem, 10vw, 10rem) var(--pad-x);
+        }
+
+        .cause .body-copy { color: rgba(240,234,214,0.6); }
+
+        .cause__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: clamp(2rem, 4vw, 3rem);
+        }
+
+        .tag {
+            border: 1.5px solid rgba(240,234,214,0.3);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.25rem;
+            border-radius: 100px;
+            color: var(--bg);
+            opacity: 0.7;
+        }
+
+        /* GALLERY */
+        .gallery__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: clamp(2rem, 4vw, 3rem);
+        }
+
+        .gallery__item {
+            aspect-ratio: 4/5;
+            background: rgba(61,74,42,0.08);
+            overflow: hidden;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery__item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery__item:hover img { transform: scale(1.04); }
+
+        .gallery__placeholder-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--fg-soft);
+        }
+
+        .gallery__note {
+            margin-top: 1.25rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            opacity: 0.6;
+        }
+
+        /* NEXT */
+        .next {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1.5px solid var(--fg);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 1.1rem 2.6rem;
+            border-radius: 100px;
+            margin-top: clamp(2rem, 4vw, 3rem);
+            transition: background 0.3s ease, color 0.3s ease, gap 0.25s ease;
+        }
+
+        .btn:hover { background: var(--fg); color: var(--bg); gap: 1.1rem; }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: clamp(2.5rem, 5vw, 4rem) var(--pad-x);
+        }
+
+        .footer__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer__logo { height: 38px; width: 38px; object-fit: contain; }
+
+        .footer__links { display: flex; gap: 2rem; flex-wrap: wrap; }
+
+        .footer__link {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            transition: color 0.25s;
+        }
+
+        .footer__link:hover { color: var(--fg); }
+
+        .footer__copy {
+            width: 100%;
+            text-align: center;
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--fg-soft);
+            opacity: 0.5;
+            margin-top: 2rem;
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1s cubic-bezier(0.25,0.46,0.45,0.94),
+                        transform 1s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+        .d1 { transition-delay: 0.12s; }
+        .d2 { transition-delay: 0.26s; }
+        .d3 { transition-delay: 0.42s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about { grid-template-columns: 1fr; }
+            .about__visual { order: -1; }
+            .about__logo { width: min(200px, 55%); }
+            .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+            .nav__links { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery__grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="js-nav">
+        <img src="./logo.png" alt="SAFRA" class="nav__logo">
+        <ul class="nav__links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#harvest">First Harvest</a></li>
+            <li><a href="#cause">Our Cause</a></li>
+            <li><a href="https://instagram.com/safra.experience" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://shotgun.live/events/safra" target="_blank" rel="noopener" class="nav__cta">Tickets</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <!--
+            VÍDEO: renomeia o teu ficheiro de vídeo para "teaser.mp4"
+            e coloca-o na mesma pasta que o index.html.
+        -->
+        <video class="hero__video" src="./teaser.mp4" autoplay muted loop playsinline></video>
+
+        <div class="hero__placeholder" id="js-placeholder">
+            <img src="./logo.png" alt="SAFRA">
+        </div>
+
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+            <p class="hero__eyebrow">Aveiro, Portugal</p>
+            <h1 class="hero__title">SAFRA</h1>
+            <p class="hero__sub">Where every detail is part of the harvest.</p>
+        </div>
+
+        <div class="hero__scroll">
+            <div class="hero__scroll__line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section ruled" id="about">
+        <div class="about">
+            <div>
+                <span class="section__label reveal">What is SAFRA</span>
+                <h2 class="display reveal d1">Curated.<br>Exclusive.<br>Rooted.</h2>
+                <p class="body-copy reveal d2">
+                    SAFRA is not just a music event — it is a gathering shaped by intention.
+                    In the salt marshes of Aveiro, the <em>safra</em> is the annual cycle
+                    of harvesting sea salt: patient, deliberate, tied to the rhythms of the sun
+                    and the tides. We carry that spirit into every event we create.
+                    Limited access. Hand-picked lineups. Locations chosen for what they make you feel.
+                    Nothing is left to chance.
+                </p>
+            </div>
+            <div class="about__visual reveal d2">
+                <img src="./logo.png" alt="SAFRA" class="about__logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRST HARVEST / GALLERY -->
+    <section class="section ruled" id="harvest">
+        <span class="section__label reveal">04 · 04 · 2026 — Casa de Chá do Rossio, Aveiro</span>
+        <h2 class="display reveal d1">First Harvest.<br><em style="opacity:0.45;">Sold out.</em></h2>
+        <p class="body-copy reveal d2">
+            Our first gathering took place at Casa de Chá do Rossio, in the heart of Aveiro.
+            ~300 people. Three acts. One sold-out night. This is what happens
+            when every detail is part of the harvest.
+        </p>
+
+        <!--
+            FOTOS: coloca as tuas fotos na mesma pasta que o index.html
+            com os nomes foto1.jpg, foto2.jpg, etc. (até foto6.jpg)
+            Podes adicionar mais blocos se quiseres mais fotos.
+        -->
+        <div class="gallery__grid reveal d2">
+            <div class="gallery__item">
+                <img src="./foto1.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 01</span>'">
+            </div>
+            <div class="gallery__item">
+                <img src="./foto2.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 02</span>'">
+            </div>
+            <div class="gallery__item">
+                <img src="./foto3.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 03</span>'">
+            </div>
+            <div class="gallery__item">
+                <img src="./foto4.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 04</span>'">
+            </div>
+            <div class="gallery__item">
+                <img src="./foto5.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 05</span>'">
+            </div>
+            <div class="gallery__item">
+                <img src="./foto6.jpg" alt="SAFRA First Harvest"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'gallery__placeholder-text\'>Photo 06</span>'">
+            </div>
+        </div>
+        <p class="gallery__note reveal d3">Renomeia as tuas fotos para foto1.jpg … foto6.jpg e coloca-as na mesma pasta.</p>
+    </section>
+
+    <!-- CAUSE -->
+    <section class="cause" id="cause">
+        <span class="section__label reveal" style="color:rgba(240,234,214,0.4);">What We Stand For</span>
+        <h2 class="display reveal d1" style="color:#f0ead6;">Rooted in<br>Aveiro's soul.</h2>
+        <p class="body-copy reveal d2">
+            SAFRA exists at the intersection of electronic music and the natural world.
+            We are tied to Aveiro, to the Portuguese fauna, to the environment,
+            and to the belief that music and culture are forces of preservation —
+            not consumption. Every event we hold is a small act of care
+            for the place that gave us our name.
+        </p>
+        <div class="cause__tags reveal d3">
+            <span class="tag">Aveiro</span>
+            <span class="tag">Portuguese Fauna</span>
+            <span class="tag">Environment</span>
+            <span class="tag">Music & Culture</span>
+            <span class="tag">Salinas</span>
+            <span class="tag">Biodiversity</span>
+        </div>
+    </section>
+
+    <!-- NEXT EVENT -->
+    <section class="section next ruled" id="tickets">
+        <span class="section__label reveal">What's Next</span>
+        <h2 class="display reveal d1">The harvest<br>continues.</h2>
+        <p class="body-copy reveal d2" style="text-align:center; margin: 0 auto;">
+            The next gathering is taking shape. Access is always limited.
+            Be part of it from the beginning.
+        </p>
+        <a href="https://shotgun.live/events/safra" class="btn reveal d3" target="_blank" rel="noopener noreferrer">
+            Get Tickets &nbsp;→
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer__inner">
+            <img src="./logo.png" alt="SAFRA" class="footer__logo">
+            <div class="footer__links">
+                <a href="https://instagram.com/safra.experience" class="footer__link" target="_blank" rel="noopener">@safra.experience</a>
+                <a href="mailto:safraelectronicmusic@gmail.com" class="footer__link">safraelectronicmusic@gmail.com</a>
+                <a href="https://shotgun.live/events/safra" class="footer__link" target="_blank" rel="noopener">Tickets</a>
+            </div>
+        </div>
+        <p class="footer__copy">© 2026 SAFRA Electronic Music &nbsp;·&nbsp; Aveiro, Portugal</p>
+    </footer>
+
+    <script>
+        /* NAV scroll */
+        const nav = document.getElementById('js-nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        /* Hide placeholder when video plays */
+        const video = document.querySelector('.hero__video');
+        const placeholder = document.getElementById('js-placeholder');
+        if (video) {
+            video.addEventListener('playing', () => {
+                if (placeholder) placeholder.style.display = 'none';
+            });
+        }
+
+        /* Reveal on scroll */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
