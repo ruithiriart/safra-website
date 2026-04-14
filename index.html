@@ -6,32 +6,33 @@
 <title>SAFRA — Electronic Music</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-
 :root{
-  --cream: #f7f4ee;
-  --green: #3d4a2a;
-  --green-soft: rgba(61,74,42,0.5);
-  --border: rgba(61,74,42,0.1);
-  --px: clamp(1.5rem,6vw,7rem);
-  --nav: 68px;
+  --cream:#f7f4ee;
+  --green:#3d4a2a;
+  --green-soft:rgba(61,74,42,0.5);
+  --border:rgba(61,74,42,0.12);
+  --px:clamp(1.5rem,6vw,7rem);
+  --nav:70px;
 }
-
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{background:var(--cream);color:var(--green);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
+img,video,iframe{display:block;max-width:100%}
 
 /* GRAIN */
 body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:9999}
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--px);z-index:200;transition:background .4s,border-bottom .4s}
-nav.scrolled{background:rgba(247,244,238,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav-logo{height:40px;width:40px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .4s}
+nav.scrolled{background:rgba(247,244,238,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-left{display:flex;align-items:center;gap:1.2rem}
+.nav-logo{height:38px;width:38px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .4s;flex-shrink:0}
 nav.scrolled .nav-logo{filter:none}
+.nav-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600;letter-spacing:.12em;color:#fff;transition:color .4s}
+nav.scrolled .nav-name{color:var(--green)}
 .nav-right{display:flex;align-items:center;gap:2.5rem}
 .nav-tickets{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:color .4s}
 nav.scrolled .nav-tickets{color:var(--green)}
@@ -41,40 +42,49 @@ nav.scrolled .nav-burger span{background:var(--green)}
 
 /* ── HERO ── */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
-
 .marquee-track{position:absolute;inset:0;display:flex;align-items:stretch;overflow:hidden}
 .marquee-inner{display:flex;align-items:stretch;animation:marquee 32s linear infinite;will-change:transform;flex-shrink:0}
 .marquee-inner img{height:100vh;width:auto;min-width:55vw;object-fit:cover;flex-shrink:0}
-
-@keyframes marquee{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(25,32,14,.3) 0%,rgba(25,32,14,.5) 40%,rgba(25,32,14,.75) 100%)}
-
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(25,32,14,.3) 0%,rgba(25,32,14,.5) 40%,rgba(25,32,14,.78) 100%)}
 .hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--nav) var(--px) 4rem;color:var(--cream)}
 .hero-eye{font-size:.62rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-bottom:1.5rem}
-.hero-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(4.5rem,13vw,11rem);font-weight:300;line-height:.9;letter-spacing:.1em;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
-.hero-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);font-weight:300;line-height:1.75;opacity:.7;max-width:48ch}
-.hero-btn{margin-top:2.5rem;display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(247,244,238,.45);font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);padding:.9rem 2.2rem;border-radius:100px;transition:background .3s,border-color .3s}
-.hero-btn:hover{background:rgba(247,244,238,.15);border-color:rgba(247,244,238,.8)}
-
+.hero-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(4.5rem,13vw,11rem);font-weight:600;line-height:.9;letter-spacing:.1em;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.hero-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(.95rem,1.6vw,1.25rem);font-weight:400;line-height:1.5;opacity:.75;white-space:nowrap}
+@media(max-width:768px){.hero-sub{white-space:normal;line-height:1.75;max-width:38ch}}
+.hero-btn{margin-top:2.5rem;display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(247,244,238,.5);font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);padding:.9rem 2.2rem;border-radius:100px;transition:background .3s,border-color .3s}
+.hero-btn:hover{background:rgba(247,244,238,.15);border-color:rgba(247,244,238,.85)}
 .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--cream);opacity:.3;z-index:2;transition:opacity .4s}
 .scroll-hint span{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase}
 .scroll-line{width:1px;height:44px;background:var(--cream);transform-origin:top;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scaleY(.1);opacity:0}50%{transform:scaleY(1);opacity:1}}
 
+/* ── PRIMEIRA COLHEITA ── */
+.harvest{padding:clamp(5rem,10vw,9rem) var(--px);border-top:1px solid var(--border)}
+.harvest-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,8rem);align-items:start;margin-top:clamp(2rem,4vw,3rem)}
+.harvest-info{}
+.harvest-date{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(3rem,7vw,6rem);font-weight:700;line-height:.95;letter-spacing:-.01em;margin-bottom:1rem}
+.harvest-detail{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--green-soft);margin-bottom:.5rem}
+.harvest-badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;border:1px solid var(--border);font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:.5rem 1.1rem;border-radius:100px;color:var(--green-soft)}
+.harvest-photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.harvest-photo img{width:100%;height:100%;object-fit:cover}
+
+/* YouTube short embed */
+.harvest-video{margin-top:clamp(3rem,6vw,5rem)}
+.harvest-video-label{font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--green-soft);margin-bottom:1.5rem}
+.yt-wrap{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:var(--green)}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+
 /* ── SECTIONS ── */
 .sec{padding:clamp(5rem,10vw,9rem) var(--px)}
 .sec-border{border-top:1px solid var(--border)}
-.label{display:block;font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--green-soft);margin-bottom:clamp(1.5rem,2.5vw,2.2rem)}
-.heading{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.4rem,5.5vw,5rem);font-weight:400;line-height:1.05;letter-spacing:.01em;margin-bottom:clamp(1.2rem,2vw,1.8rem)}
-.copy{font-size:clamp(.9rem,1.2vw,1rem);line-height:1.95;max-width:50ch;color:var(--green-soft)}
+.label{display:block;font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--green-soft);margin-bottom:clamp(1.2rem,2vw,1.8rem)}
+.heading{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;line-height:1.02;letter-spacing:.01em;margin-bottom:clamp(1.2rem,2vw,1.8rem)}
+.copy{font-size:clamp(.95rem,1.25vw,1.05rem);line-height:1.9;max-width:50ch;color:var(--green-soft)}
 
 /* ── ABOUT ── */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,10rem);align-items:center}
-.video-wrap{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;background:var(--green)}
+.video-wrap{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;background:var(--green)}
 .video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
 .video-ph img{width:64px;opacity:.15;animation:spin 70s linear infinite}
@@ -85,6 +95,7 @@ nav.scrolled .nav-burger span{background:var(--green)}
 .cause{background:var(--green);color:var(--cream);padding:clamp(5rem,10vw,9rem) var(--px)}
 .cause .label{color:rgba(247,244,238,.3)}
 .cause .copy{color:rgba(247,244,238,.55);max-width:50ch}
+.cause .heading{color:var(--cream)}
 .cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,10rem);align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .tag{border:1px solid rgba(247,244,238,.2);font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:.5rem 1.1rem;border-radius:100px;color:rgba(247,244,238,.55)}
@@ -94,16 +105,18 @@ nav.scrolled .nav-burger span{background:var(--green)}
 
 /* ── TICKETS ── */
 .event-row{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(2rem,4vw,3rem) 0;border-top:1px solid var(--border);flex-wrap:wrap;margin-top:1.5rem}
-.event-date{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:300;line-height:1}
+.event-date{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:600;line-height:1}
 .event-meta{display:flex;flex-direction:column;gap:.35rem}
 .event-loc{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green-soft)}
-.event-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:400}
+.event-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600}
 .badge{border:1px solid var(--border);font-size:.58rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:.48rem 1rem;border-radius:100px;color:var(--green-soft);white-space:nowrap}
 
 /* ── FOOTER ── */
 footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--px)}
 .foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
-.foot-logo{height:36px;width:36px;object-fit:contain}
+.foot-left{display:flex;align-items:center;gap:1rem}
+.foot-logo{height:34px;width:34px;object-fit:contain}
+.foot-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600;letter-spacing:.1em}
 .foot-links{display:flex;gap:2rem;flex-wrap:wrap}
 .foot-link{font-size:.72rem;letter-spacing:.06em;color:var(--green-soft);transition:color .25s}
 .foot-link:hover{color:var(--green)}
@@ -116,8 +129,9 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
 
 /* ── RESPONSIVE ── */
 @media(max-width:768px){
-  .about-grid,.cause-grid{grid-template-columns:1fr}
+  .about-grid,.cause-grid,.harvest-grid{grid-template-columns:1fr}
   .video-wrap{max-height:56vh;aspect-ratio:9/14}
+  .yt-wrap{max-width:100%}
 }
 </style>
 </head>
@@ -125,12 +139,13 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
 
 <!-- NAV -->
 <nav id="nav">
-  <img src="./logo.jpg" alt="SAFRA" class="nav-logo">
+  <div class="nav-left">
+    <img src="./logo.jpg" alt="SAFRA" class="nav-logo">
+    <span class="nav-name">SAFRA</span>
+  </div>
   <div class="nav-right">
     <a href="https://shotgun.live/events/safra" class="nav-tickets" target="_blank" rel="noopener">Bilhetes</a>
-    <div class="nav-burger">
-      <span></span><span></span>
-    </div>
+    <div class="nav-burger"><span></span><span></span></div>
   </div>
 </nav>
 
@@ -160,16 +175,38 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
   <div class="hero-content">
     <p class="hero-eye">Aveiro, Portugal</p>
     <h1 class="hero-title">SAFRA</h1>
-    <p class="hero-sub">
-      Onde cada detalhe faz parte da colheita.<br>
-      Experiências cuidadosamente organizadas.<br>
-      A primeira colheita está feita. Há mais para vir...
-    </p>
+    <p class="hero-sub">Onde cada detalhe faz parte da colheita. Experiências cuidadosamente organizadas. A primeira colheita está feita. Há mais para vir...</p>
     <a href="https://shotgun.live/events/safra" class="hero-btn" target="_blank" rel="noopener">Bilhetes &nbsp;↗</a>
   </div>
   <div class="scroll-hint" id="scroll-hint">
     <div class="scroll-line"></div>
     <span>Scroll</span>
+  </div>
+</section>
+
+<!-- PRIMEIRA COLHEITA -->
+<section class="harvest" id="primeira-colheita">
+  <span class="label r">Primeira Colheita</span>
+  <div class="harvest-grid">
+    <div class="harvest-info r r1">
+      <p class="harvest-date">04 · 04<br>2026</p>
+      <p class="harvest-detail">Casa de Chá do Rossio · Aveiro</p>
+      <p class="harvest-detail">~300 pessoas presentes</p>
+      <span class="harvest-badge">✦ &nbsp;Esgotado</span>
+      <div class="harvest-video">
+        <p class="harvest-video-label">Teaser</p>
+        <div class="yt-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/TVkaMpPWc8E?autoplay=1&mute=1&loop=1&playlist=TVkaMpPWc8E&controls=0&showinfo=0&rel=0&modestbranding=1"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="harvest-photo r r2">
+      <img src="./Rossio.PNG" alt="Casa de Chá do Rossio · Aveiro">
+    </div>
   </div>
 </section>
 
@@ -184,12 +221,12 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
         Nas salinas de Aveiro, a <em>safra</em> é o ciclo anual de recolha do sal marinho:
         paciente, deliberado, ligado aos ritmos do sol e das marés.
         Transportamos esse espírito para cada evento que criamos.
-        Acesso limitado. Lineups escolhidos a dedo. Localizações selecionadas pelo que te fazem sentir.
+        Acesso limitado. Lineups escolhidos a dedo.
+        Localizações selecionadas pelo que te fazem sentir.
         Nada é deixado ao acaso.
       </p>
     </div>
     <div class="video-wrap r r2">
-      <!-- Coloca o ficheiro sobre.mp4 na mesma pasta -->
       <video src="./sobre.mp4" autoplay muted loop playsinline></video>
       <div class="video-ph">
         <img src="./logo.jpg" alt="">
@@ -204,7 +241,7 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
   <div class="cause-grid">
     <div>
       <span class="label r">A Nossa Causa</span>
-      <h2 class="heading r r1" style="color:var(--cream)">Enraizados<br>na alma de Aveiro.</h2>
+      <h2 class="heading r r1">Enraizados<br>na alma de Aveiro.</h2>
       <p class="copy r r2">
         A SAFRA existe na intersecção da música eletrónica e do mundo natural.
         Estamos ligados a Aveiro, à fauna portuguesa, ao ambiente
@@ -222,7 +259,6 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
       </div>
     </div>
     <div class="video-wrap cause r r2">
-      <!-- Coloca o ficheiro causa.mp4 na mesma pasta -->
       <video src="./causa.mp4" autoplay muted loop playsinline></video>
       <div class="video-ph">
         <img src="./logo.jpg" alt="">
@@ -234,23 +270,25 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
 
 <!-- TICKETS -->
 <section class="sec sec-border" id="bilhetes">
-  <span class="label r">Primeira Colheita</span>
+  <span class="label r">Próximo Evento</span>
   <h2 class="heading r r1">A colheita<br>continua.</h2>
   <p class="copy r r2">O próximo encontro está a tomar forma. O acesso é sempre limitado. Faz parte dele desde o início.</p>
   <div class="event-row r r2">
     <div class="event-meta">
-      <p class="event-date">04 · 04 · 2026</p>
-      <span class="event-loc">Casa de Chá do Rossio · Aveiro</span>
-      <span class="event-name">Primeira Colheita</span>
+      <span class="event-loc">Em breve · Aveiro</span>
+      <p class="event-name">Segunda Colheita</p>
     </div>
-    <span class="badge">Esgotado</span>
+    <a href="https://shotgun.live/events/safra" class="badge" target="_blank" rel="noopener">Seguir &nbsp;↗</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="foot-inner">
-    <img src="./logo.jpg" alt="SAFRA" class="foot-logo">
+    <div class="foot-left">
+      <img src="./logo.jpg" alt="SAFRA" class="foot-logo">
+      <span class="foot-name">SAFRA</span>
+    </div>
     <div class="foot-links">
       <a href="https://instagram.com/safra.experience" class="foot-link" target="_blank" rel="noopener">@safra.experience</a>
       <a href="mailto:safraelectronicmusic@gmail.com" class="foot-link">safraelectronicmusic@gmail.com</a>
@@ -261,7 +299,6 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
 </footer>
 
 <script>
-  // Nav scroll
   const nav = document.getElementById('nav');
   const hint = document.getElementById('scroll-hint');
   window.addEventListener('scroll', () => {
@@ -270,20 +307,13 @@ footer{border-top:1px solid var(--border);padding:clamp(2.5rem,5vw,4rem) var(--p
     if (hint) hint.style.opacity = y > 60 ? '0' : '';
   }, { passive: true });
 
-  // Hide video placeholder when video plays
   document.querySelectorAll('.video-wrap video').forEach(v => {
     v.addEventListener('playing', () => {
       const ph = v.nextElementSibling;
       if (ph) ph.style.display = 'none';
     });
-    // Also hide if video loaded successfully
-    v.addEventListener('loadeddata', () => {
-      const ph = v.nextElementSibling;
-      if (ph && v.readyState >= 2) ph.style.display = 'none';
-    });
   });
 
-  // Reveal on scroll
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
